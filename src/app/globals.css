@@ -1,26 +1,120 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Bảng màu thương hiệu: ngà – hồng phấn – vàng champagne */
+@theme {
+  --color-ivory: #fffaf4;
+  --color-blush-50: #fff5f4;
+  --color-blush-100: #fde8e7;
+  --color-blush-200: #f9d3d4;
+  --color-gold-200: #f1e2bd;
+  --color-gold-300: #e6cf9a;
+  --color-gold-400: #d8b878;
+  --color-gold-500: #c9a45c;
+  --color-gold-600: #a9843f;
+  --color-gold-700: #86672e;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out infinite;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
   }
 }
 
+/* Màn ngang thấp (điện thoại xoay ngang) */
+@custom-variant short (@media (orientation: landscape) and (max-height: 500px));
+/* Thiết bị 2 màn hình (Surface Duo…) đang trải ứng dụng qua bản lề */
+@custom-variant spanning (@media (horizontal-viewport-segments: 2));
+
+@theme inline {
+  --font-sans: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-playfair), "Times New Roman", serif;
+  --font-script: var(--font-great-vibes), cursive;
+
+  /* Token cho thiệp — giá trị gán qua CSS variables trong InvitationRenderer */
+  --color-inv-primary: var(--inv-primary);
+  --color-inv-accent: var(--inv-accent);
+  --color-inv-bg: var(--inv-bg);
+  --color-inv-fg: var(--inv-fg);
+  --font-inv-heading: var(--inv-font-heading);
+  --font-inv-body: var(--inv-font-body);
+  --font-inv-script: var(--inv-font-script);
+}
+
+:root {
+  --header-h: 4.5rem;
+  /* Bề rộng bản lề khi trải qua 2 màn hình (0 trên thiết bị thường) */
+  --hinge: calc(env(viewport-segment-left 1 0, 0px) - env(viewport-segment-right 0 0, 0px));
+}
+@media (max-width: 359px) {
+  :root { --header-h: 4rem; }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  /* Cuộn tới anchor (#xac-nhan…) không bị header sticky che */
+  scroll-padding-top: var(--header-h);
+  /* Luôn chừa chỗ cho thanh cuộn → chuyển giữa trang dài/ngắn không bị giật ngang */
+  scrollbar-gutter: stable;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply bg-ivory text-stone-700 antialiased;
+}
+
+::selection {
+  @apply bg-blush-200 text-rose-900;
+}
+
+/* ---------- Hoa rơi & lấp lánh: chỉ transform/opacity → chạy trên GPU, không reflow ---------- */
+@keyframes fall {
+  0% { transform: translate3d(0, -48px, 0); opacity: 0; }
+  8% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translate3d(var(--drift, 60px), var(--fall, 110vh), 0); opacity: 0; }
+}
+@keyframes sway {
+  0%, 100% { transform: translateX(-10px) rotate(-28deg); }
+  50% { transform: translateX(10px) rotate(28deg); }
+}
+@keyframes tumble {
+  to { transform: rotate3d(1, 0.6, 0.2, 360deg); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.2) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(90deg); }
+}
+.faller {
+  position: absolute;
+  top: 0;
+  animation: fall var(--dur, 14s) linear var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+.faller > .sway {
+  display: block;
+  animation: sway var(--sway, 3.5s) ease-in-out infinite;
+}
+.petal {
+  display: block;
+  width: var(--size, 14px);
+  height: calc(var(--size, 14px) * 0.8);
+  border-radius: 80% 0 80% 0;
+  background: linear-gradient(135deg, #f9a8b8, #fde2e4);
+  box-shadow: inset -1px -1px 2px rgb(190 18 60 / 0.18);
+  animation: tumble 5s linear infinite;
+}
+.sparkle {
+  position: absolute;
+  animation: twinkle var(--dur, 2.4s) ease-in-out var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faller { display: none; }
+  .sparkle { animation: none; opacity: 0.7; }
+  .animate-float, .animate-float-slow { animation: none; }
 }
