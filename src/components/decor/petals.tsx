@@ -27,15 +27,55 @@ const ITEMS: Faller[] = [
   { kind: "rose", left: "94%", size: 34, dur: 18, delay: 7, drift: -30 },
 ];
 
+/** Bản sao lệch vị trí/thời gian của một phần tử (dùng khi density = 2) */
+const shifted = (p: Faller): Faller => ({
+  ...p,
+  kind: "petal",
+  left: `${(parseFloat(p.left) + 7) % 100}%`,
+  delay: p.delay + p.dur / 2,
+  drift: -p.drift,
+  size: Math.max(9, p.size - 3),
+});
+
+/** Bảng màu cánh hoa (gradient 2 màu) */
+export const PETAL_PALETTES = {
+  rose: ["#f9a8b8", "#fde2e4"],
+  gold: ["#c9a45c", "#f1dcae"],
+  blossom: ["#f2a0b5", "#fde4ea"],
+  lotus: ["#ec92ac", "#f9d3dd"],
+} as const;
+export type PetalPalette = keyof typeof PETAL_PALETTES;
+
 /**
  * Hoa hồng & cánh hoa rơi — thuần CSS (transform/opacity, chạy trên GPU).
  * Mỗi phần tử: lớp ngoài rơi (.faller), lớp trong đung đưa (.sway). Tự tắt khi prefers-reduced-motion.
  * @param distance quãng rơi, nên ≈ chiều cao vùng chứa (mặc định 110vh)
  */
-export function Petals({ distance = "110vh", roses = true }: { distance?: string; roses?: boolean }) {
+export function Petals({
+  distance = "110vh",
+  roses = true,
+  palette = "rose",
+  scale = 1,
+  density = 1,
+}: {
+  distance?: string;
+  roses?: boolean;
+  palette?: PetalPalette;
+  /** Phóng to cánh hoa/bông hồng (vd. 1.5 trên thiệp) */
+  scale?: number;
+  /** 1 hoặc 2: lớp thứ 2 lệch vị trí & thời gian để hoa dày hơn */
+  density?: 1 | 2;
+}) {
+  const [a, b] = PETAL_PALETTES[palette];
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-      {ITEMS.filter((p) => roses || p.kind === "petal").map((p, i) => (
+    <div
+      aria-hidden
+      className="pointer-events-none absolute inset-0 overflow-hidden"
+      style={{ "--petal-a": a, "--petal-b": b } as React.CSSProperties}
+    >
+      {(density === 2 ? [...ITEMS, ...ITEMS.map(shifted)] : ITEMS)
+        .filter((p) => roses || p.kind === "petal")
+        .map((p, i) => (
         <span
           key={i}
           className={cn("faller", p.desktopOnly && "hidden sm:block")}
@@ -51,11 +91,11 @@ export function Petals({ distance = "110vh", roses = true }: { distance?: string
         >
           <span className="sway" style={{ "--sway": `${3 + (i % 3)}s` } as React.CSSProperties}>
             {p.kind === "rose" ? (
-              <span className="block" style={{ width: p.size, height: p.size }}>
+              <span className="block" style={{ width: p.size * scale, height: p.size * scale }}>
                 <Rose className="block size-full drop-shadow-[0_4px_6px_rgba(136,19,55,0.25)]" />
               </span>
             ) : (
-              <span className="petal" style={{ "--size": `${p.size}px` } as React.CSSProperties} />
+              <span className="petal" style={{ "--size": `${Math.round(p.size * scale)}px` } as React.CSSProperties} />
             )}
           </span>
         </span>

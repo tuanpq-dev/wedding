@@ -1,23 +1,22 @@
 import Image from "next/image";
-import { Suspense } from "react";
 import { formatDateDots } from "@/lib/format";
-import { GreetingText, GuestGreeting } from "../components/guest-greeting";
+import { COVER_HEIGHT, CoverGreeting, CoverHeading } from "../components/cover-parts";
 import type { SectionProps } from "../types";
 import { getMainEvent } from "../utils";
 
-export function CoverSection({ invitation }: SectionProps) {
+export function CoverSection({ invitation, mode }: SectionProps) {
   const { groom, bride, coverPhoto } = invitation.content;
   const main = getMainEvent(invitation);
 
   return (
-    <header className="relative isolate flex min-h-[calc(100svh-var(--header-h))] flex-col items-center justify-center overflow-hidden px-6 py-20 text-center">
+    <header className={`relative isolate flex ${COVER_HEIGHT} flex-col items-center justify-center overflow-hidden px-6 py-20 text-center`}>
       {coverPhoto ? (
         <>
           <Image
             src={coverPhoto.src}
             alt={coverPhoto.alt}
             fill
-            preload
+            preload={mode === "page"}
             sizes="100vw"
             placeholder={coverPhoto.blurDataURL ? "blur" : "empty"}
             blurDataURL={coverPhoto.blurDataURL}
@@ -34,17 +33,13 @@ export function CoverSection({ invitation }: SectionProps) {
 
       <div className={coverPhoto ? "text-white" : "text-inv-fg"}>
         <p className="mb-6 text-xs tracking-[0.4em] uppercase">Thiệp mời cưới</p>
-        <h1 className="font-inv-script text-[clamp(2.6rem,15cqi,6rem)] leading-tight">
+        <CoverHeading mode={mode} className="text-[clamp(2.6rem,15cqi,6rem)]">
           <span className="block">{groom.shortName}</span>
           <span className="block text-[clamp(1.8rem,9cqi,3rem)] text-inv-accent">&amp;</span>
           <span className="block">{bride.shortName}</span>
-        </h1>
+        </CoverHeading>
         {main && <p className="mt-8 font-inv-heading text-xl tracking-[0.2em]">{formatDateDots(main.startsAt)}</p>}
-        <div className="mt-10">
-          <Suspense fallback={<GreetingText />}>
-            <GuestGreeting />
-          </Suspense>
-        </div>
+        <CoverGreeting mode={mode} className="mt-10" />
       </div>
     </header>
   );

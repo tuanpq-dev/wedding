@@ -1,6 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import type { Invitation } from "@/features/invitation/types";
+import { findUser } from "@/server/users/mock-data";
 import { MOCK_INVITATIONS } from "./mock-data";
 
 /**
@@ -9,12 +10,18 @@ import { MOCK_INVITATIONS } from "./mock-data";
  */
 export const invitationTag = (slug: string) => `invitation:${slug}`;
 
+/** Gói hiệu lực: thiệp của tài khoản admin luôn là Premium. */
+function withEffectivePlan(inv: Invitation): Invitation {
+  return findUser(inv.ownerId)?.role === "admin" ? { ...inv, plan: "premium" } : inv;
+}
+
 export async function getPublishedInvitationBySlug(slug: string): Promise<Invitation | null> {
   "use cache";
   cacheTag(invitationTag(slug));
   cacheLife("days");
   // TODO(db): SELECT * FROM invitations WHERE slug = $1 AND status = 'published'
-  return MOCK_INVITATIONS.find((i) => i.slug === slug && i.status === "published") ?? null;
+  const inv = MOCK_INVITATIONS.find((i) => i.slug === slug && i.status === "published");
+  return inv ? withEffectivePlan(inv) : null;
 }
 
 /** Slug được prerender lúc build. Cache Components yêu cầu ít nhất 1 phần tử. */
@@ -26,9 +33,10 @@ export async function getPrerenderSlugs(): Promise<string[]> {
 
 /** Không cache: dùng trong server action / trang quản lý cần dữ liệu mới nhất */
 export async function getInvitationById(id: string): Promise<Invitation | null> {
-  return MOCK_INVITATIONS.find((i) => i.id === id) ?? null;
+  const inv = MOCK_INVITATIONS.find((i) => i.id === id);
+  return inv ? withEffectivePlan(inv) : null;
 }
 
 export async function listInvitationsByOwner(ownerId: string): Promise<Invitation[]> {
-  return MOCK_INVITATIONS.filter((i) => i.ownerId === ownerId);
+  return MOCK_INVITATIONS.filter((i) => i.ownerId === ownerId).map(withEffectivePlan);
 }

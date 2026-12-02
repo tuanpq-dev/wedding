@@ -21,9 +21,9 @@ export function HeroCards() {
         <div className="flex h-full flex-col items-center justify-center rounded-[1.35rem] border border-gold-300/70 px-4 text-center text-[#fbe7c6]">
           <span className="text-5xl text-gold-300">囍</span>
           <span className="mt-5 text-[10px] tracking-[0.45em] uppercase">Lễ thành hôn</span>
-          <span className="mt-3 font-script text-3xl leading-tight whitespace-nowrap sm:text-4xl">Minh Tuấn</span>
+          <span className="mt-3 font-script text-3xl leading-tight whitespace-nowrap sm:text-4xl short:text-2xl">Minh Tuấn</span>
           <span className="font-script text-2xl text-gold-300">&amp;</span>
-          <span className="font-script text-3xl leading-tight whitespace-nowrap sm:text-4xl">Thu Hà</span>
+          <span className="font-script text-3xl leading-tight whitespace-nowrap sm:text-4xl short:text-2xl">Thu Hà</span>
         </div>
       </div>
 
@@ -33,10 +33,10 @@ export function HeroCards() {
           <FloralCorner className="absolute -top-3 -left-3 size-20 text-gold-500 sm:size-28" />
           <FloralCorner className="absolute -right-3 -bottom-3 size-20 rotate-180 text-gold-500 sm:size-28" />
           <span className="text-[10px] tracking-[0.45em] text-gold-600 uppercase">Save the date</span>
-          <span className="mt-4 font-script text-4xl leading-tight whitespace-nowrap text-rose-800 sm:text-5xl">Minh Tuấn</span>
+          <span className="mt-4 font-script text-4xl leading-tight whitespace-nowrap text-rose-800 sm:text-5xl short:text-3xl">Minh Tuấn</span>
           <span className="font-script text-3xl text-gold-500">&amp;</span>
-          <span className="font-script text-4xl leading-tight whitespace-nowrap text-rose-800 sm:text-5xl">Thu Hà</span>
-          <span className="mt-5 font-display text-base tracking-[0.25em] text-stone-700 sm:text-lg">10 · 01 · 2027</span>
+          <span className="font-script text-4xl leading-tight whitespace-nowrap text-rose-800 sm:text-5xl short:text-3xl">Thu Hà</span>
+          <span className="mt-5 font-display text-base tracking-[0.25em] whitespace-nowrap text-stone-700 sm:text-lg short:mt-3 short:text-xs">10 · 01 · 2027</span>
           <span className="mt-4 text-xs text-stone-500">Trân trọng kính mời</span>
           <span className="font-display text-base text-rose-800 italic">Anh Minh</span>
         </div>

@@ -1,9 +1,11 @@
+import { TitleOrnament } from "./ornaments";
+
 export function SectionTitle({ children, eyebrow }: { children: React.ReactNode; eyebrow?: string }) {
   return (
     <div className="mb-10 text-center">
       {eyebrow && <p className="mb-2 text-xs tracking-[0.3em] text-inv-primary/80 uppercase">{eyebrow}</p>}
       <h2 className="font-inv-heading text-[clamp(1.6rem,9cqi,2.25rem)] text-inv-primary">{children}</h2>
-      <div aria-hidden className="mx-auto mt-4 h-px w-16 bg-inv-accent/60" />
+      <TitleOrnament />
     </div>
   );
 }

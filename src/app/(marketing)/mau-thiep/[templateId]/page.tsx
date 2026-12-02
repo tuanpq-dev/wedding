@@ -60,8 +60,8 @@ export default async function TemplateDetailPage({ params }: PageProps<"/mau-thi
         <div className="relative mx-auto w-full max-w-[440px]">
           <div aria-hidden className="absolute -inset-6 -z-10 rounded-[3.5rem] bg-gradient-to-br from-blush-100 to-gold-200 blur-2xl" />
           <div className="overflow-hidden rounded-[2.75rem] border-[10px] border-stone-900 bg-stone-900 shadow-2xl ring-1 ring-gold-400/60">
-            <div className="max-h-[78svh] overflow-y-auto rounded-[2rem]">
-              <InvitationRenderer invitation={buildDemoInvitation(template.id)} />
+            <div className="no-scrollbar max-h-[78svh] overflow-y-auto overscroll-contain rounded-[2rem]">
+              <InvitationRenderer invitation={buildDemoInvitation(template.id)} mode="embedded" />
             </div>
           </div>
         </div>

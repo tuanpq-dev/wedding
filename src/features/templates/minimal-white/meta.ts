@@ -7,6 +7,8 @@ export const minimalWhite: TemplateDefinition = {
     "Nền trắng, chữ serif mảnh và nhiều khoảng thở — hiện đại, tinh tế, làm nổi bật ảnh cưới của bạn.",
   tier: "premium",
   tags: ["tối giản", "hiện đại", "trắng"],
+  ornament: "line",
+  petals: { palette: "blossom", roses: false },
   theme: {
     primary: "#1c1917",
     accent: "#a8a29e",

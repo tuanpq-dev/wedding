@@ -112,9 +112,17 @@ export interface Invitation {
   updatedAt: string;
 }
 
+/**
+ * page: trang thiệp thật (tên cô dâu chú rể là <h1>)
+ * embedded: nhúng trong trang khác (xem thử mẫu, editor) → không dùng <h1>
+ * thumbnail: ảnh thu nhỏ trong thẻ mẫu → chỉ bìa, không hiệu ứng nặng, không lời mời khách
+ */
+export type RenderMode = "page" | "embedded" | "thumbnail";
+
 export interface SectionProps {
   invitation: Invitation;
   section: SectionConfig;
+  mode: RenderMode;
 }
 
 export type SectionComponent = (props: SectionProps) => React.ReactNode | Promise<React.ReactNode>;

@@ -27,6 +27,14 @@
 /* Thiết bị 2 màn hình (Surface Duo…) đang trải ứng dụng qua bản lề */
 @custom-variant spanning (@media (horizontal-viewport-segments: 2));
 
+/* Ẩn thanh cuộn nhưng vẫn cuộn được (chuột, touchpad, cảm ứng, bàn phím) */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 @theme inline {
   --font-sans: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-playfair), "Times New Roman", serif;
@@ -61,6 +69,16 @@ html {
 
 body {
   @apply bg-ivory text-stone-700 antialiased;
+}
+
+/* Trang thiệp mở bằng link: ẩn thanh cuộn trình duyệt để thiệp trông như một tấm thiệp/app,
+   không có thanh xám ở mép phải trên máy tính. Vẫn cuộn bình thường. */
+html:has([data-inv-mode="page"]) {
+  scrollbar-width: none;
+  scrollbar-gutter: auto;
+}
+html:has([data-inv-mode="page"])::-webkit-scrollbar {
+  display: none;
 }
 
 ::selection {
@@ -100,7 +118,7 @@ body {
   width: var(--size, 14px);
   height: calc(var(--size, 14px) * 0.8);
   border-radius: 80% 0 80% 0;
-  background: linear-gradient(135deg, #f9a8b8, #fde2e4);
+  background: linear-gradient(135deg, var(--petal-a, #f9a8b8), var(--petal-b, #fde2e4));
   box-shadow: inset -1px -1px 2px rgb(190 18 60 / 0.18);
   animation: tumble 5s linear infinite;
 }

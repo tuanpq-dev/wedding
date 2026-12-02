@@ -11,7 +11,7 @@ import { siteConfig } from "@/config/site";
 import { FAQ } from "@/features/marketing/faq";
 import { HeroCards } from "@/features/marketing/hero-cards";
 import { TemplateCard } from "@/features/marketing/template-card";
-import { TEMPLATES } from "@/features/templates/registry";
+import { FEATURED_TEMPLATES, TEMPLATES } from "@/features/templates/registry";
 
 const FEATURES = [
   { Icon: SparkIcon, title: "Mẫu thiệp tinh tế", desc: "Tuỳ biến màu sắc, font chữ, nhạc nền; bật/tắt và sắp xếp từng phần của thiệp." },
@@ -122,14 +122,14 @@ export default function HomePage() {
             title="Mẫu thiệp được yêu thích"
             description="Mỗi mẫu là một câu chuyện — chọn phong cách hợp với hai bạn nhất."
           />
-          <div className="mx-auto mt-16 grid max-w-4xl gap-10 sm:grid-cols-2">
-            {TEMPLATES.map((t) => (
+          <div className="mx-auto mt-16 grid max-w-5xl gap-10 sm:grid-cols-2 lg:grid-cols-3">
+            {FEATURED_TEMPLATES.map((t) => (
               <TemplateCard key={t.id} template={t} />
             ))}
           </div>
           <div className="mt-14 text-center">
-            <ButtonLink href="/mau-thiep" variant="outline">
-              Khám phá tất cả mẫu thiệp
+            <ButtonLink href="/mau-thiep" variant="outline" className="h-auto min-h-11 max-w-full py-2.5 text-center whitespace-normal">
+              Khám phá tất cả {TEMPLATES.length} mẫu thiệp
             </ButtonLink>
           </div>
         </Container>

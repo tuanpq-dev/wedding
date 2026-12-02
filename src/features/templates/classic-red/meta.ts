@@ -7,6 +7,9 @@ export const classicRed: TemplateDefinition = {
     "Sắc đỏ – vàng kim truyền thống với chữ Song Hỷ, trang trọng và ấm áp, hợp với lễ cưới mang đậm nét Việt.",
   tier: "free",
   tags: ["truyền thống", "đỏ", "song hỷ"],
+  ornament: "flourish",
+  petals: { palette: "gold", roses: true },
+  featured: true,
   theme: {
     primary: "#9f1d1d",
     accent: "#c08a2b",
