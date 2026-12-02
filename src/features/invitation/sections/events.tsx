@@ -4,7 +4,8 @@ import { EVENT_KIND_LABEL, googleMapsUrl } from "../utils";
 import { SectionShell, SectionTitle } from "../components/section-title";
 
 export function EventsSection({ invitation, section }: SectionProps) {
-  const { events } = invitation.content;
+  // Luôn hiển thị theo thứ tự thời gian, dù người dùng nhập theo thứ tự nào
+  const events = [...invitation.content.events].sort((a, b) => a.startsAt.localeCompare(b.startsAt));
   if (events.length === 0) return null;
 
   return (

@@ -120,7 +120,16 @@ src/
 - Vai trò: `user` | `admin`. **Admin = toàn quyền Premium**; thiệp của admin luôn có gói hiệu lực "premium" (`withEffectivePlan` trong repository).
 - Chưa có đăng nhập: `server/auth/session.ts → getViewer()` trả tài khoản demo; vai trò theo env `DEMO_USER_ROLE` (mặc định `admin`; đặt `user` để xem trải nghiệm gói miễn phí). TODO(auth): đọc cookies → gọi trong <Suspense>.
 - Renderer tự ẩn section Premium + nhạc nền với thiệp free; watermark ở FooterSection khi plan = free.
-- Editor (`/dashboard/thiep/[id]?template=<id>`): lưới 6 mẫu render bằng chính nội dung thiệp (thumbnail 320px thu nhỏ scale 0.35), xem trước mẫu khác chưa lưu; mẫu Premium hiện 🔒 nếu không có quyền.
+- Mẫu Premium hiện 🔒 trong editor nếu không có quyền (vẫn chỉnh & xem trước được; chặn khi xuất bản — TODO).
+
+## Trình chỉnh sửa (`features/editor/`)
+- Route `/dashboard/thiep/[id]` (server: tải thiệp + quyền) → `EditorLoader` (dynamic, ssr:false) → `InvitationEditor` (client). `?template=<id>` chọn sẵn mẫu.
+- **Lưu cục bộ**: `storage.ts` (localStorage, key `thiepcuoi:draft:v1:<id>`, có version + kiểm tra shape). Tự lưu debounce 500ms, hiển thị trạng thái. "Khôi phục bản gốc" xoá nháp. Khi có DB: chỉ thay load/save/clear trong storage.ts (hoặc thêm server action), giao diện giữ nguyên.
+- State: 1 object `Invitation` (draft); mọi thay đổi qua `update(fn)` thuần (không mutate). Xem trước dùng `useDeferredValue` để gõ không giật.
+- Panels (`panels/`): design (mẫu, màu, font, nhạc), info (2 bên gia đình, lời mời), events (thêm/xoá/sửa; ngày giờ `toLocalInput/fromLocalInput` giờ VN +07:00), sections (bật/tắt, ↑↓; cover/footer cố định), gift (ngân hàng theo BIN Napas trong `options.ts`, tên TK tự IN HOA không dấu).
+- `/dashboard/thiep/[id]/xem-truoc`: xem bản nháp toàn màn hình (mode "page") như khách thấy. Thiệp công khai `/thiep/...` KHÔNG đọc bản nháp.
+- InvitationRenderer dùng được trong client component (không có import server-only) — giữ nguyên điều này.
+- Chưa có: upload ảnh (bìa, album, ảnh cô dâu chú rể), kéo-thả sắp xếp, xuất bản, undo/redo.
 
 ## Quy ước SEO / Performance
 - Mọi page dùng `createMetadata({ path })` để có canonical + OG đầy đủ. Landing có JSON-LD WebSite + FAQPage.
