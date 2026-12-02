@@ -30,7 +30,7 @@ export default function TemplatesPage() {
         />
         <div className="mx-auto mt-16 grid max-w-5xl gap-10 sm:grid-cols-2 lg:grid-cols-3">
           {TEMPLATES.map((t) => (
-            <TemplateCard key={t.id} template={t} />
+            <TemplateCard key={t.id} template={t} headingLevel="h2" />
           ))}
         </div>
       </Container>
